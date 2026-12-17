@@ -1,58 +1,90 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cipamilk
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**A marketplace for local processed-milk businesses (UMKM), with admin approval, product management, and order tracking.**
 
-## About Laravel
+Cipamilk was built by a small team as a university course project, and is still maintained by [@Musaaan](https://github.com/Musaaan). The interface is in Indonesian.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<!-- TODO: add 3 to 4 screenshots (landing page, catalog, UMKM dashboard, admin approval) -->
+<!-- ![Catalog](docs/screenshots/catalog.png) -->
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Who uses it
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Role | What they can do |
+|---|---|
+| **Consumer** (`konsumen`) | Browse the product catalog, read each business's profile, read the journal articles |
+| **UMKM owner** (`umkm`) | Register, wait for admin approval, then manage products (stock and discounts), orders, reports, articles, and their own profile |
+| **Admin** (`admin`) | Approve or reject businesses and products, and remove them when needed |
 
-## Learning Laravel
+A business that has not been approved yet only sees a "pending approval" page. This flow is covered by a feature test (`tests/Feature/UmkmApprovalTest.php`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Features
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Public catalog (`/katalog`) with product detail pages, business pages (`/mitra/{id}`), and a journal (`/jurnal`)
+- Role-based access with Laravel Breeze authentication and email verification
+- Two-step moderation: businesses and products are both verified by an admin before they are public
+- Product management with image upload, stock updates, and discounts
+- Order creation and status updates
+- Sales reports for each business
+- Articles written by businesses
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Tech stack
 
-## Agentic Development
+| Area | Technology |
+|---|---|
+| Backend | PHP 8.3+, Laravel 13, Laravel Breeze |
+| Frontend | Blade templates, Alpine.js, Tailwind CSS, Vite |
+| Database | SQLite by default (any database supported by Laravel works) |
+| Testing | PHPUnit |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Getting started
+
+### Requirements
+
+PHP 8.3 or higher, Composer, and Node.js with npm.
+
+### Setup
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/Musaaan/cipamilk.git
+cd cipamilk
 
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+
+php artisan migrate --seed
+php artisan storage:link
+
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Then open `http://127.0.0.1:8000`. For development with live reloading, run `npm run dev` in a second terminal.
 
-## Contributing
+### Demo accounts
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+`php artisan migrate --seed` creates an admin (`admin@cipamilk.com`), a consumer (`test@example.com`), and three sample businesses. These accounts are **for local development only**.
 
-## Code of Conduct
+> **Security:** never run the seeders on a production server. Before deploying, delete the seeded accounts or change their passwords.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Email
 
-## Security Vulnerabilities
+By default `MAIL_MAILER=log`, so no real email is sent. New accounts must verify their email, and the verification link is written to `storage/logs/laravel.log`. Seeded accounts are already verified.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Run the tests
+
+```bash
+php artisan test
+```
+
+## Team
+
+| GitHub | Role in the project |
+|---|---|
+| [@Musaaan](https://github.com/Musaaan) | Backend (controllers, migrations), Blade components, UMKM dashboard, tests |
+| Other contributors | <!-- add names and GitHub usernames --> |
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<!-- Add a LICENSE file if you want others to reuse this code, but only if all contributors agree. -->
